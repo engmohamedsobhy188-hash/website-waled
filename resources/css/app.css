@@ -1,0 +1,341 @@
+@font-face {
+    font-family: Alexandria;
+    src: url('@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    color-scheme: light;
+    --navy: #082958;
+    --ochre: #90611c;
+    --brass: #ecc17c;
+    --ink: #102846;
+    --muted: #536275;
+    --line: #dfe5ec;
+}
+* {box-sizing: border-box}
+html {scroll-behavior: smooth; scroll-padding-top: 32px}
+body, h1, h2, h3, p, dl, dd {margin: 0}
+body {font: 400 15px/1.8 Alexandria, Arial, sans-serif; color: var(--ink)}
+body:has(.hero) {overflow-x: clip}
+a {text-decoration: none; color: inherit}
+button, select {background: none; color: inherit; border: none; cursor: pointer; font: inherit; padding: 0}
+button, a {transition: color .2s, background-color .2s, border-color .2s}
+button, .contact-button, .action {display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px}
+img {display: block; max-width: 100%; object-fit: cover}
+svg {flex-shrink: 0}
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible {outline: 3px solid #478de4; outline-offset: 4px}
+.skip {position: fixed; top: -90px; right: 10px; padding: 12px 22px; background: white; z-index: 10}
+.skip:focus {top: 10px}
+.sr {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+.wrap {width: min(86%, 1140px); margin-inline: auto}
+.intro {
+    position: relative;
+    isolation: isolate;
+    color: var(--navy);
+    background: radial-gradient(ellipse at 20% 95%, #f9ecd7, transparent 54%), linear-gradient(110deg, #fff 30%, #f4f8fd);
+}
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-radial-gradient(ellipse 53% 116% at 5% 114%, transparent 0 19px, #c3a16855 20px, transparent 21px 32px);
+    mask-image: linear-gradient(46deg, #000, transparent 54%);
+}
+header {display: flex; justify-content: space-between; align-items: center; min-height: 80px; border-bottom: 1px solid #dbe3eb; position: relative; z-index: 3}
+.brand {display: inline-flex; gap: 9px; align-items: center; color: var(--navy); font-size: 19px; font-weight: 700; line-height: 1.6; white-space: nowrap}
+.brand img {width: 28px; height: auto}
+.brand small {display: block; font-size: 9px; color: var(--ochre); font-weight: 500}
+nav {display: flex; gap: clamp(16px, 2vw, 32px); align-items: center}
+nav a {font-size: 14px; padding: 14px 0; position: relative}
+nav a[aria-current], nav a:hover, footer a:hover {color: var(--ochre)}
+nav a[aria-current]::after {content: ""; position: absolute; bottom: 6px; right: 50%; translate: 50%; width: 22px; height: 2px; background: var(--brass)}
+.contact-button {background: var(--navy); color: white; min-height: 36px; padding: 4px 12px; gap: 6px; border-radius: 8px; font-weight: 500; font-size: 12px}
+.contact-button svg {width: 15px; height: 15px}
+.contact-button:hover {color: var(--navy); background: var(--brass)}
+#menu {display: none}
+.hero {display: grid; grid-template-columns: 49% 42%; justify-content: space-between; align-items: center; position: relative; padding-top: clamp(32px, 3vw, 46px)}
+.copy {padding-bottom: clamp(32px, 3.4vw, 50px)}
+.eyebrow {display: flex; gap: 12px; align-items: center; color: var(--ochre); font-size: 13px; font-weight: 500}
+.eyebrow::before {content: ""; height: 1px; width: 36px; background: currentColor}
+h1 {font-weight: 650; font-size: clamp(40px, 4vw, 56px); line-height: 1.35; margin: 12px 0 10px}
+h1 span {color: #a37129}
+.copy p {color: var(--muted); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.85}
+.showcase {position: relative; width: 91%; margin: 0 auto -28px; align-self: end}
+.arch, .showcase::before {border-radius: 50% 50% 17px 17px / 41% 41% 17px 17px}
+.showcase::before {content: ""; position: absolute; inset: -7px; border: 1px solid #c79c57b5}
+.arch {position: relative; overflow: hidden; aspect-ratio: .945; background: #f2e8d4; box-shadow: 0 18px 40px #081c3521}
+.arch img {height: 100%; width: 100%; object-position: center}
+.arch .gallery-outgoing {position: absolute; inset: 0; pointer-events: none}
+.arch::after {content: ""; inset: 67% 0 0; position: absolute; background: linear-gradient(transparent,#030d1d9e); pointer-events: none}
+.hero .stats {margin-top: 32px}
+.projects #filters {margin-bottom: 20px}
+.intro:has(.hero)::before {
+    pointer-events: none;
+    background-size: 108% 108%;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(90deg, #000a, #0005 36%, transparent 65%);
+}
+.search-heading {padding-block: clamp(30px, 4vw, 56px); text-align: center}
+.search-heading h1 {font-size: clamp(26px, 3vw, 38px); margin: 0 0 24px}
+.search-heading form {max-width: 720px; margin-inline: auto}
+.search-heading label svg:last-child {width: 17px}
+.search-results {min-height: 50vh; padding-block: 40px 64px}
+.search-results .section-heading {display: flex; align-items: center; gap: 12px}
+.search-results h2 {font-size: clamp(19px, 2vw, 26px)}
+.search-results .section-heading a {color: var(--ochre); text-decoration: underline; padding-block: 10px}
+form {background: white; color: var(--ink); border-radius: 14px; display: flex; align-items: center; padding: 8px; border: 1px solid var(--line); box-shadow: 0 6px 22px #1739600d}
+form label {display: flex; align-items: center; flex: 1; min-width: 0; position: relative}
+form label + label {border-right: 1px solid #d5dce5}
+form label svg {position: absolute; pointer-events: none}
+form label svg:first-child {right: 8%; color: #b48035; width: 21px}
+form label svg:last-child {left: 8%; color: var(--muted)}
+select {appearance: none; width: 100%; padding: 0 calc(8% + 29px) 0 calc(8% + 19px); height: 44px; font-size: 14px; text-overflow: ellipsis}
+.action {border-radius: 9px; background: var(--brass); padding: 10px 22px; color: var(--navy); font-weight: 600; font-size: 14px}
+.action:hover, footer .action:hover {color: var(--navy); background: #f5d498}
+.stats {display: flex}
+.stats div {display: flex; flex-direction: column-reverse; gap: 4px}
+.stats div + div {margin-right: 8%; padding-right: 8%; border-right: 1px solid #ced9e3}
+.stats dd {font: 600 clamp(22px, 1.9vw, 28px)/1.1 Arial, sans-serif; color: var(--navy)}
+.stats dt {font-size: 13px; color: var(--muted)}
+section {padding-block: clamp(44px, 4.5vw, 72px)}
+h2 {font-size: clamp(24px, 2.1vw, 32px); line-height: 1.5; font-weight: 650}
+.section-heading {display: flex; justify-content: space-between; gap: 24px; align-items: center; margin-bottom: 22px}
+.projects {padding-top: 74px}
+#filters {display: flex; flex-wrap: wrap; gap: 6px}
+#filters button, .more {border-radius: 30px; padding: 5px 18px; font-size: 14px}
+#filters button:hover, .more:hover {background: #edf1f5}
+#filters button[aria-pressed=true] {background: var(--navy); color: white}
+.project-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px}
+.project-grid article {border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white}
+.photo {overflow: hidden; position: relative}
+.photo img {width: 100%; height: auto; aspect-ratio: 1.55; transition: transform .45s}
+.photo span {position: absolute; top: 12px; right: 12px; background: #fffe; border-radius: 6px; padding: 3px 12px; font-size: 12px}
+.project-grid article:hover img {transform: scale(1.035)}
+.card-body {padding: 15px 16px 12px}
+h3 {font-weight: 600; font-size: 19px}
+.card-body p {display: flex; gap: 5px; align-items: center; color: var(--muted); font-size: 14px}
+.card-body p svg {width: 17px; color: #aa7527}
+.card-footer {display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 7px; border-top: 1px solid var(--line)}
+.property-size {color: var(--muted); font-size: 13px}
+.card-footer a {display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 10px; margin-inline-start: auto; font-size: 13px; font-weight: 600; color: var(--navy); border-radius: 7px; background: #f4f7fa}
+.card-footer a:hover {background: #f7ebd8}
+.card-footer svg, .projects .search-link svg {width: 17px}
+.projects .search-link {background: var(--navy); color: white; padding-inline: 15px; border-radius: 8px}
+.projects .search-link:hover {background: #164278}
+#results {text-align: center}
+.more {margin-top: 24px; border: 1px solid var(--navy); border-radius: 8px; font-weight: 600}
+.services h2 {text-align: center}
+.services .service-list {grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 24px; align-items: stretch}
+.service-card {display: flex; flex-direction: column; align-items: flex-start; background: white; border: 1px solid #e4e9ef; border-radius: 13px; padding: 20px}
+.service-card[hidden] {display: none}
+.service-actions {text-align: center}
+.service-actions button[aria-expanded="true"] svg {transform: rotate(180deg)}
+.service-photo {width: 100%; height: auto; aspect-ratio: 1.65; margin-bottom: 13px; border-radius: 8px; background: #f4f7fa}
+.service-card h3 {font-size: 17px; line-height: 1.55}
+.service-card p {font-size: 14px; color: var(--muted); margin: 7px 0 10px}
+.service-card a {margin-top: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; color: var(--ochre); font-weight: 600}
+.service-card a:hover {text-decoration: underline}
+.service-card a svg {width: 17px}
+@media(prefers-reduced-motion: no-preference) {
+    .service-card {transition: transform .22s ease, box-shadow .22s ease}
+    .service-card:hover, .service-card:focus-within {transform: translateY(-3px); box-shadow: 0 9px 24px #10284612}
+}
+dialog {width: min(92%, 500px); border: 0; padding: 0; border-radius: 18px; color: var(--ink); text-align: right}
+dialog::backdrop {background: #05152bd1}
+body:has(dialog[open]) {overflow: hidden}
+dialog img {height: 41vh; width: 100%; object-fit: contain; background: #edf1f5}
+.description {padding: 24px}
+.description p {margin-bottom: 14px}
+.close {position: absolute; top: 12px; left: 12px; background: white; width: 44px; border-radius: 50%}
+.services {background: #f4f7fa}
+.service-list, .about {display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%}
+.service-list {margin-top: 30px; align-items: start}
+details {border-bottom: 1px solid #d3dae3; padding: 16px 0}
+summary {cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 15px; list-style: none; font-size: 16px; font-weight: 500}
+summary::-webkit-details-marker {display: none}
+summary::after {content: "+"; font: 28px Arial; color: #90611d}
+details[open] summary::after {content: "−"}
+details p, .about p {margin: 15px 0; color: var(--muted); line-height: 2}
+details a {font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px}
+.about {align-items: center}
+.about img {width: 100%; height: auto; aspect-ratio: 1.3; border-radius: 160px 16px 16px 16px}
+.about .action {margin-top: 12px}
+.testimonials {background: #f5f7fa}
+.review-track {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px}
+.review-track figure {margin: 0; padding: 20px 22px; background: white; border-bottom: 2px solid #e4cda5; border-radius: 10px}
+.review-track blockquote {position: relative; margin: 0 0 13px; padding-inline-start: 26px; color: var(--ink); line-height: 1.85}
+.review-track blockquote::before {content: "“"; position: absolute; inset-inline-start: 0; top: -6px; font: 39px Georgia,serif; color: var(--ochre)}
+.review-track figcaption {padding-inline-start: 26px; color: var(--ochre); font-size: 13px; font-weight: 650}
+.faq {
+    display: grid;
+    grid-template: "title questions" auto "photo questions" 1fr / minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 16px clamp(24px, 5vw, 64px);
+}
+.faq h2 {grid-area: title}
+.faq-list {grid-area: questions; display: grid; gap: 9px}
+.faq-list details {padding: 0 16px; background: #f6f8fb; border: 1px solid var(--line); border-radius: 10px}
+.faq-list details[open] {border-color: #c49d62}
+.faq-list summary {min-height: 54px; padding-block: 9px; font-size: 15px}
+.faq-list details p {margin: 0 0 14px}
+.faq-photo {grid-area: photo; width: 100%; height: auto; aspect-ratio: 1.35; object-position: center; border-radius: 18px}
+footer {background: #f4f7fa; border-top: 1px solid var(--line); padding: 19px 0 11px}
+footer .wrap {display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 20px}
+footer .brand {justify-self: start; margin: 0; font-size: 16px}
+footer .brand img {width: 23px}
+footer h2 {font-size: 14px; margin-bottom: 2px}
+footer div a[dir], footer div a[href^=mailto] {display: block; text-align: right; font: 14px/1.45 Arial,sans-serif}
+footer .action {justify-self: end; padding: 6px 13px; font-size: 13px}
+footer .action svg {width: 16px}
+.bottom {grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px}
+@media(max-width: 1050px) {
+    .wrap {width: 91%}
+    nav {gap: 18px}
+    nav a {font-size: 13px}
+    .stats div + div {margin-right: 6%; padding-right: 6%}
+    .hero {grid-template-columns: 52% 43%}
+    .arch {aspect-ratio: .82}
+    .showcase {align-self: center}
+    .wide {display: none}
+    form .action {padding-inline: 16px}
+    select {font-size: 13px}
+    .project-grid {gap: 24px 14px}
+}
+@media(max-width: 900px) {
+    .services .service-list {grid-template-columns: repeat(2,minmax(0,1fr))}
+    header {min-height: 70px; gap: 16px}
+    .brand {margin-left: auto; font-size: 19px}
+    .brand img {width: 27px}
+    .brand small {font-size: 9px}
+    #menu {display: flex; width: 44px}
+    nav {display: none; position: absolute; inset: 100% 0 auto; border-radius: 0 0 15px 15px; padding: 10px 24px; background: white; box-shadow: 0 14px 24px #001b3c1c}
+    nav.open {display: grid; gap: 0}
+    nav a {font-size: 16px}
+    nav a[aria-current]::after {display: none}
+    h1 {font-size: 38px}
+    .copy p {font-size: 14px}
+    form label svg:first-child {display: none}
+    select {padding-right: 10px}
+    .stats dt {font-size: 12px}
+    .section-heading {flex-wrap: wrap}
+    .project-grid {grid-template-columns: repeat(2,1fr)}
+}
+@media(max-width: 760px) {
+    .intro:has(.hero)::before {
+        display: none;
+    }
+    .showcase::after {
+        content: "";
+        position: absolute;
+        inset: 0 0;
+        width: 100vw;
+        margin-inline: calc((100% - 100vw) / 2);
+        z-index: -1;
+        pointer-events: none;
+        background: repeating-radial-gradient(ellipse 75% 100% at 8% 100%, transparent 0 10px, #b9904f94 11px, #b9904f94 12px, transparent 13px 19px);
+        background-size: 110% 110%;
+        mask-image: linear-gradient(to right, #000 9%, transparent 43%), linear-gradient(to bottom, #000, #0008 62%, transparent);
+        mask-composite: intersect;
+    }
+    .wrap {width: 89%}
+    header {gap: 8px}
+    .contact-button {min-height: 40px; padding-inline: 9px}
+    .hero {display: flex; flex-direction: column; padding-top: 21px}
+    .copy {padding-bottom: 22px; width: 100%; max-width: 500px}
+    .eyebrow {font-size: 11px; gap: 7px}
+    .eyebrow::before {width: 23px}
+    h1 {font-size: clamp(29px, 8vw, 39px); line-height: 1.28; margin: 7px 0}
+    .copy p {font-size: 13px; line-height: 1.65}
+    .hero .stats {margin-top: 22px}
+    .projects .section-heading {display: flex; gap: 12px}
+    form {padding: 7px; border-radius: 11px}
+    form .action {padding: 10px 13px; font-size: 14px; gap: 6px}
+    form .action svg {width: 17px}
+    .stats {justify-content: space-between; text-align: center; padding: 0 4%}
+    .stats div + div {margin-right: 0; padding-right: 10%}
+    .stats dd {font-size: 20px}
+    .showcase {margin: 0 0 -20px; width: min(94%, 380px)}
+    .arch {aspect-ratio: 1.28}
+    .arch, .showcase::before {border-radius: 50% 50% 14px 14px / 48% 48% 14px 14px}
+    .showcase::before {inset: -7px}
+    .projects {padding-top: 54px}
+    .section-heading {display: block; margin-bottom: 22px}
+    #filters {margin-top: 8px}
+    #filters button {padding: 6px 16px; font-size: 14px}
+    .service-list, .about {grid-template-columns: 1fr}
+    .faq {grid-template: "title" "questions" "photo" / minmax(0, 1fr)}
+    .about {gap: 24px}
+    summary {font-size: 16px}
+    footer .wrap {grid-template-columns: 1fr auto; gap: 10px 14px}
+    footer .brand {grid-column: 1 / -1}
+    .bottom {gap: 10px}
+}
+@media(max-width: 560px) {
+    .review-track {grid-template-columns: 1fr}
+    .review-track figure {padding: 17px}
+    .faq-photo {aspect-ratio: 1.55}
+    .project-grid {grid-template-columns: 1fr}
+    .services .service-list {grid-template-columns: 1fr; gap: 8px}
+    .brand {gap: 7px; font-size: 17px}
+    .brand small {font-size: 8px}
+    .brand img {width: 24px}
+    #menu {margin-left: -8px}
+    .stats div + div {padding-right: 8%}
+}
+@media(max-width: 370px) {
+    form .action {padding-inline: 10px}
+    select {font-size: 12px; padding-right: 5px}
+    .contact-button svg, form .action svg {display: none}
+    .eyebrow {font-size: 11px}
+}
+@media(prefers-reduced-motion: no-preference) {
+    .hero .showcase {animation: showcase-enter 3s cubic-bezier(.22,1,.36,1) both}
+    .intro:has(.hero) > header {animation: header-enter 3s cubic-bezier(.22,1,.36,1)}
+    .intro:has(.hero) > header:focus-within {animation: none}
+    @keyframes header-enter {
+        from {transform: translateY(-110%); opacity: 0}
+        45% {opacity: 1}
+        to {transform: translateY(0); opacity: 1}
+    }
+    @keyframes showcase-enter {
+        from {transform: translateX(calc(-100% - 24vw)); opacity: 0}
+        55% {opacity: 1}
+        to {transform: translateX(0); opacity: 1}
+    }
+    .intro:has(.hero)::before {animation: gold-lines 7s ease-in-out infinite alternate}
+    .showcase::after {animation: gold-lines 7s ease-in-out infinite alternate}
+    @keyframes gold-lines {
+        from {background-position: left bottom}
+        to {background-position: right top}
+    }
+    .hero .copy {animation: hero-copy-intro 3s cubic-bezier(.22,1,.36,1)}
+    .hero .copy:focus-within {animation: none}
+    @keyframes hero-copy-intro {
+        from {transform: translateX(clamp(38px, 12vw, 96px)); opacity: 0}
+        55% {opacity: 1}
+        to {transform: translateX(0); opacity: 1}
+    }
+}
+@media(prefers-reduced-motion: reduce) {
+    html {scroll-behavior: auto}
+    *, *::before, *::after {transition: none !important}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-scroll-motion]:not(:focus-within) {
+        --scroll-distance: clamp(28px, 5vw, 72px);
+        translate: calc(var(--scroll-remaining, 0) * var(--scroll-distance));
+        opacity: calc(1 - .65 * var(--scroll-remaining, 0));
+    }
+    [data-scroll-motion="left"]:not(:focus-within) {--scroll-distance: calc(-1 * clamp(28px, 5vw, 72px))}
+    .hero .eyebrow, .hero h1, .hero .copy p, .hero .stats, .hero .showcase {
+        translate: calc(var(--hero-scroll, 0) * var(--hero-x)) calc(var(--hero-scroll, 0) * var(--hero-y));
+    }
+    .hero .eyebrow {--hero-x: 2vw; --hero-y: -18px}
+    .hero h1 {--hero-x: min(4vw, 44px); --hero-y: -34px}
+    .hero .copy p {--hero-x: -2vw; --hero-y: -22px}
+    .hero .stats {--hero-x: 2vw; --hero-y: -14px}
+    .hero .showcase {--hero-x: calc(-1 * min(4vw, 44px)); --hero-y: -24px}
+}

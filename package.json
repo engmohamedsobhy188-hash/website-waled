@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "laravel-vite-plugin": "^2.1.0",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "private": true,
+  "type": "module"
+}
